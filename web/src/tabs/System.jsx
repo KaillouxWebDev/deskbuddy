@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FAMILIES, PASTELS, PRIMARIES, SECONDARIES, THEMES, themeOf } from '../lib/theme.js';
+import { FAMILIES, PASTELS, PRIMARIES, SECONDARIES, THEMES, WALLPAPERS, themeOf } from '../lib/theme.js';
 import NumPad from '../components/NumPad.jsx';
 import FieldPad from '../components/FieldPad.jsx';
 import WifiModal from '../components/WifiModal.jsx';
@@ -31,7 +31,7 @@ function ThemeTile({ theme, settings, on, onPick }) {
   const v = theme.palette(theme.only || 'dark', settings);
   return (
     <button type="button" className={`theme-tile${on ? ' is-on' : ''}`} aria-pressed={on} onClick={onPick}>
-      <span className="theme-chip" style={{ background: v.bg, color: v.prim, borderColor: v.line, fontFamily: theme.tileFont || theme.fonts.display }}>
+      <span className="theme-chip" style={{ background: v.wall || v.bg, color: v.prim, borderColor: v.line, fontFamily: theme.tileFont || theme.fonts.display }}>
         Aa <i style={{ background: v.prim }} /> <i style={{ background: v.sec }} />
       </span>
       <span className="theme-name">{theme.name.toUpperCase()}</span>
@@ -137,6 +137,20 @@ export default function System({ state, settings, send, mode }) {
           </div>
         ) : (
           <span className="small dim">Ce thème est toujours {theme.only === 'light' ? 'clair' : 'sombre'}.</span>
+        )}
+
+        {theme.custom === 'verre' && (
+          <div className="setting">
+            <span className="label">FOND · {(WALLPAPERS.find((w) => w.id === settings.verreWallpaper) || WALLPAPERS[0]).name.toUpperCase()}</span>
+            <div className="wall-grid">
+              {WALLPAPERS.map((w) => (
+                <button key={w.id} type="button" className={`wall-tile${(settings.verreWallpaper || 'pastel') === w.id ? ' is-on' : ''}`} aria-pressed={settings.verreWallpaper === w.id} onClick={() => set({ verreWallpaper: w.id })}>
+                  <span className="wall-prev" style={{ background: mode === 'dark' ? w.dark : w.light }} />
+                  <span>{w.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         )}
 
         {colors && (

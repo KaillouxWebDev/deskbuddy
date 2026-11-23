@@ -1151,3 +1151,99 @@ html[data-theme='dmg'] .cy-d-cve { font-size: 14px; }
 .spool-btn:disabled { opacity: 0.45; cursor: default; }
 .job-cost { display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
 .job-cost-main { font-family: var(--display); font-size: 20px; color: var(--prim); white-space: nowrap; }
+
+/* ---------- Thème Verre (inspiré des interfaces Apple) ----------
+   Fond dégradé fixe, panneaux translucides et très arrondis, onglets en pilule flottante.
+   Pas de backdrop-filter : sur le Pi 3 le flou en temps réel ferait ramer le radar, et sur un fond doux
+   la translucidité seule donne le même effet. */
+html[data-theme='verre'] .app { background: var(--wall); }
+html[data-theme='verre'] body { font-weight: 500; letter-spacing: -0.01em; }
+html[data-theme='verre'] .card,
+html[data-theme='verre'] .info-card,
+html[data-theme='verre'] .alert-card,
+html[data-theme='verre'] .toast,
+html[data-theme='verre'] .notif-row,
+html[data-theme='verre'] .cy-row,
+html[data-theme='verre'] .spool,
+html[data-theme='verre'] .tray,
+html[data-theme='verre'] .wifi-row {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgba(31, 38, 80, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+html[data-theme='verre'][data-mode='dark'] .card,
+html[data-theme='verre'][data-mode='dark'] .info-card,
+html[data-theme='verre'][data-mode='dark'] .toast,
+html[data-theme='verre'][data-mode='dark'] .cy-row,
+html[data-theme='verre'][data-mode='dark'] .tray {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+html[data-theme='verre'] .tray,
+html[data-theme='verre'] .cy-row,
+html[data-theme='verre'] .notif-row { border-radius: 14px; box-shadow: none; }
+html[data-theme='verre'] .btn,
+html[data-theme='verre'] .spool-btn,
+html[data-theme='verre'] .edit-chip,
+html[data-theme='verre'] .cy-cat,
+html[data-theme='verre'] .chip,
+html[data-theme='verre'] .cy-pill,
+html[data-theme='verre'] .stale { border-radius: 999px; }
+html[data-theme='verre'] .square-btn,
+html[data-theme='verre'] .icon-btn > span { border-radius: 50%; }
+html[data-theme='verre'] .segmented { border-radius: 12px; padding: 2px; background: var(--soft); border: 0; }
+html[data-theme='verre'] .segmented .seg { border-radius: 10px; border: 0; }
+html[data-theme='verre'] .segmented .seg.is-on { background: #fff; color: var(--prim); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+html[data-theme='verre'][data-mode='dark'] .segmented .seg.is-on { background: rgba(255, 255, 255, 0.2); }
+
+/* En-tête : barre d'onglets en pilule flottante */
+html[data-theme='verre'] .header { border-bottom: 0; padding: 6px 10px 0 8px; height: 52px; }
+html[data-theme='verre'] .tabs { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 0; align-self: center; height: 44px; box-shadow: 0 6px 20px rgba(31, 38, 80, 0.10); }
+html[data-theme='verre'] .tab { height: 36px; border: 0; border-radius: 999px; color: var(--dim); width: 52px; }
+html[data-theme='verre'] .tab.is-active { background: var(--sec); color: #fff; border: 0; width: 160px; padding-left: 14px; box-shadow: 0 4px 12px color-mix(in srgb, var(--sec) 45%, transparent); }
+html[data-theme='verre'] .tab-label { font-weight: 600; letter-spacing: 0; font-size: 13px; text-transform: none; }
+html[data-theme='verre'] .tab-icon .dot { box-shadow: 0 0 0 2px var(--panel); }
+
+/* Accents : le bleu système pour l'interactif, le texte reste neutre */
+html[data-theme='verre'] .tone-stroke-prim { stroke: var(--sec); }
+html[data-theme='verre'] .ring-value { stroke-linecap: round; }
+html[data-theme='verre'] .ring-pct,
+html[data-theme='verre'] .value,
+html[data-theme='verre'] .header-time,
+html[data-theme='verre'] .wx-temp,
+html[data-theme='verre'] .callsign { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+html[data-theme='verre'] .caption,
+html[data-theme='verre'] .label { letter-spacing: 0.02em; font-weight: 600; text-transform: none; color: var(--dim); }
+html[data-theme='verre'] .live .dot { background: #34c759; }
+html[data-theme='verre'] .radar-disc { fill: var(--panel); stroke: var(--line); }
+html[data-theme='verre'] .radar-ring,
+html[data-theme='verre'] .radar-axis,
+html[data-theme='verre'] .radar-diag { stroke: color-mix(in srgb, var(--prim) 14%, transparent); }
+html[data-theme='verre'] .modal-backdrop { background: rgba(20, 22, 40, 0.28); }
+html[data-theme='verre'] .sweep { background: conic-gradient(from 0deg, transparent 0deg 300deg, color-mix(in srgb, var(--sec) 22%, transparent) 358deg, color-mix(in srgb, var(--sec) 55%, transparent) 360deg); }
+html[data-theme='verre'] .cy-badge { border-radius: 10px; }
+html[data-theme='verre'] .theme-tile,
+html[data-theme='verre'] .theme-tile .preview,
+html[data-theme='verre'] .place-row { border-radius: 14px; }
+html[data-theme='verre'] .theme-tile.is-on { border-color: var(--sec); }
+html[data-theme='verre'] .bar { border: 0; border-radius: 999px; overflow: hidden; height: 6px; }
+html[data-theme='verre'] .bar > * { border-radius: 999px; background: var(--sec); }
+html[data-theme='verre'] .radar-home { fill: var(--sec); }
+.wall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wall-tile { min-height: 58px; border: 1px solid var(--line); border-radius: 14px; padding: 0; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; background: transparent; color: var(--prim); font: inherit; }
+.wall-tile .wall-prev { flex: 1; min-height: 38px; display: flex; }
+.wall-tile .wall-prev i { flex: 1; }
+.wall-tile span { font-size: 11px; padding: 3px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall-tile.is-on { border: 2px solid var(--sec); }
+/* Verre : libellés courts en casse de phrase (« Imprimante », « Prévisions »), comme chez Apple */
+html[data-theme='verre'] .tab-label,
+html[data-theme='verre'] .segmented .seg,
+html[data-theme='verre'] .spool-btn { text-transform: lowercase; letter-spacing: 0; font-weight: 600; }
+html[data-theme='verre'] .tab-label::first-letter,
+html[data-theme='verre'] .segmented .seg::first-letter,
+html[data-theme='verre'] .spool-btn::first-letter { text-transform: uppercase; }
+html[data-theme='verre'] .tab-label { display: inline-block; }
+html[data-theme='verre'] .wx-warning { border-radius: 16px; border: 0; }
+html[data-theme='verre'] .row { border-radius: 12px; }
+html[data-theme='verre'] .row.is-sel { background: color-mix(in srgb, var(--sec) 14%, transparent); }
+html[data-theme='verre'] .square-btn,
+html[data-theme='verre'] .zoom-btn { background: var(--panel); }

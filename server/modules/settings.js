@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = {
   secondary: 'ambre',
   modernPrimary: 'menthe',
   modernSecondary: 'peche',
+  verreWallpaper: 'pastel',
   brightness: 80, // %
   sleepEnabled: true,
   sleepFrom: '23:00',
@@ -31,6 +32,7 @@ const ENUMS = {
   theme: ['dark', 'light', 'auto'],
   modernPrimary: PASTELS,
   modernSecondary: PASTELS,
+  verreWallpaper: ['pastel', 'ocean', 'coucher', 'foret', 'aurore', 'lavande', 'graphite'],
   primary: ['vert', 'cyan', 'ambre', 'rose'],
   secondary: ['ambre', 'rouge', 'cyan', 'violet'],
   rangeKm: [15, 30, 60, 100],

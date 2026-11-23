@@ -35,6 +35,59 @@ const FONTS_BASE = { display: "'Share Tech Mono', ui-monospace, monospace", mono
 const pick = (list, id) => list.find((c) => c.id === id) || list[0];
 
 /*
+ * Fonds d'écran du thème Verre : un dégradé clair et un sombre pour chacun.
+ * Taches de couleur floues (dégradés radiaux) posées sur une teinte de fond.
+ */
+const blobs = (base, spots) =>
+  [...spots.map(([c, x, y, w, h]) => `radial-gradient(${w}% ${h}% at ${x}% ${y}%, ${c} 0%, transparent 62%)`), base].join(', ');
+export const WALLPAPERS = [
+  {
+    id: 'pastel',
+    name: 'Pastel',
+    light: blobs('#eef0f8', [['#c9d8ff', 8, 10, 60, 70], ['#ffd9ec', 92, 18, 55, 60], ['#d4f3ec', 70, 100, 70, 70], ['#fff0d1', 18, 95, 50, 55]]),
+    dark: blobs('#090b16', [['#23306b', 10, 0, 60, 70], ['#4a1f5c', 95, 15, 55, 60], ['#0f4a52', 75, 105, 70, 70], ['#2a1846', 15, 100, 50, 50]])
+  },
+  {
+    id: 'ocean',
+    name: 'Océan',
+    light: blobs('#e8f3fb', [['#9fd3ff', 5, 5, 65, 70], ['#a6f0e4', 95, 30, 55, 65], ['#c4ccff', 60, 105, 70, 65], ['#d9f6ff', 20, 90, 55, 55]]),
+    dark: blobs('#04101c', [['#0b3d6e', 5, 0, 65, 70], ['#0a5a5c', 95, 30, 55, 65], ['#1c2a7a', 60, 105, 70, 65], ['#062a40', 15, 95, 55, 55]])
+  },
+  {
+    id: 'coucher',
+    name: 'Coucher de soleil',
+    light: blobs('#fbf0ea', [['#ffc7a1', 5, 10, 60, 70], ['#ffb3c7', 90, 10, 60, 65], ['#d9c2ff', 70, 105, 70, 70], ['#ffe3a8', 15, 100, 55, 55]]),
+    dark: blobs('#160a10', [['#6b2a12', 5, 5, 60, 70], ['#6e1c3e', 92, 10, 60, 65], ['#3a1f6b', 70, 105, 70, 70], ['#5a3a08', 12, 100, 55, 55]])
+  },
+  {
+    id: 'foret',
+    name: 'Forêt',
+    light: blobs('#eef5ee', [['#bfe8c8', 8, 8, 60, 70], ['#e2f2b8', 92, 20, 55, 60], ['#a9dccf', 70, 105, 70, 70], ['#f2ecd0', 15, 95, 50, 55]]),
+    dark: blobs('#06110b', [['#124a2a', 8, 0, 60, 70], ['#3a4a10', 95, 20, 55, 60], ['#0b4a44', 70, 105, 70, 70], ['#1c2a14', 15, 100, 50, 55]])
+  },
+  {
+    id: 'aurore',
+    name: 'Aurore',
+    light: blobs('#eaf6f4', [['#a8f0cf', 10, 0, 70, 60], ['#c8b8ff', 90, 15, 60, 65], ['#9fe0ff', 55, 100, 70, 65], ['#e8d4ff', 10, 100, 50, 50]]),
+    dark: blobs('#050a14', [['#0d6b4e', 15, 0, 75, 55], ['#3c1f7a', 92, 12, 60, 65], ['#0a4a6e', 55, 105, 70, 60], ['#1a5a3a', 5, 60, 40, 50]])
+  },
+  {
+    id: 'lavande',
+    name: 'Lavande',
+    light: blobs('#f3f0fb', [['#d7c8ff', 8, 8, 60, 70], ['#ffc8e8', 92, 25, 55, 60], ['#c8d4ff', 65, 105, 70, 70], ['#f0d8ff', 15, 95, 50, 55]]),
+    dark: blobs('#0d0a18', [['#3a2a7a', 8, 0, 60, 70], ['#6a1f56', 92, 25, 55, 60], ['#232e78', 65, 105, 70, 70], ['#3c1a5a', 15, 100, 50, 55]])
+  },
+  {
+    id: 'graphite',
+    name: 'Graphite',
+    light: blobs('#eceef1', [['#d9dde4', 10, 5, 60, 70], ['#f4f4f6', 90, 20, 55, 60], ['#cfd5de', 70, 105, 70, 70]]),
+    dark: blobs('#0c0d10', [['#2a2d35', 10, 0, 60, 70], ['#1c1f26', 90, 20, 55, 60], ['#30343d', 70, 105, 70, 70]])
+  }
+];
+
+
+
+/*
  * saver : petit message de l'écran de veille (Base n'en a pas).
  * boot : lignes de l'écran de démarrage (textes originaux). « > » au début = ligne tapée,
  * « OK » à la fin = statut affiché à droite.
@@ -70,6 +123,24 @@ export const THEMES = [
         : { bg: '#f3f2f7', panel: '#ffffff', soft: '#efeef5', line: '#e0deea', dim: '#6c6a7e', danger: '#c9483f', 'danger-bg': '#fbe9e7', 'text-soft': '#3b3a4a', prim: p.light, sec: q.light };
     },
     boot: ['Bonjour', 'Préparation de ton bureau…', 'Tout est prêt']
+  },
+  {
+    id: 'verre',
+    saver: 'Pense différemment.',
+    name: 'Verre',
+    family: 'perso',
+    light: true,
+    fonts: { display: "'Inter', system-ui, sans-serif", mono: "'Inter', system-ui, sans-serif" },
+    // Inspiré des interfaces Apple récentes : fond dégradé, panneaux translucides, angles arrondis.
+    // Le flou n'est pas calculé (trop lourd pour le Pi 3) : sur un fond dégradé doux, un panneau translucide donne le même rendu.
+    custom: 'verre',
+    palette: (mode, s = {}) => ({
+      wall: pick(WALLPAPERS, s.verreWallpaper)[mode === 'dark' ? 'dark' : 'light'],
+      ...(mode === 'dark'
+        ? { bg: '#0b0d1a', panel: 'rgba(40, 42, 60, 0.46)', soft: 'rgba(255, 255, 255, 0.07)', line: 'rgba(255, 255, 255, 0.13)', dim: 'rgba(235, 235, 245, 0.55)', prim: '#f5f5f7', sec: '#0a84ff', danger: '#ff453a', 'danger-bg': 'rgba(255, 69, 58, 0.16)', 'text-soft': 'rgba(235, 235, 245, 0.78)' }
+        : { bg: '#e9ecf6', panel: 'rgba(255, 255, 255, 0.58)', soft: 'rgba(255, 255, 255, 0.55)', line: 'rgba(255, 255, 255, 0.75)', dim: 'rgba(60, 60, 67, 0.6)', prim: '#1d1d1f', sec: '#007aff', danger: '#ff3b30', 'danger-bg': 'rgba(255, 59, 48, 0.12)', 'text-soft': 'rgba(29, 29, 31, 0.78)' })
+    }),
+    boot: ['Bonjour.', 'Préparation…', '']
   },
   {
     id: 'abri',
@@ -364,7 +435,7 @@ export function themeVars(settings, mode, themeId = settings.themeId) {
 export function applyTheme(vars, theme) {
   const root = document.documentElement;
   // Variables fixées par un thème précédent (text-soft...) : on les retire avant d'appliquer le nouveau.
-  for (const k of ['text-soft']) root.style.removeProperty(`--${k}`);
+  for (const k of ['text-soft', 'wall']) root.style.removeProperty(`--${k}`);
   for (const [k, v] of Object.entries(vars)) root.style.setProperty(`--${k}`, v);
   root.dataset.theme = theme.id;
   if (theme.mono) root.dataset.monoAlerts = '';
