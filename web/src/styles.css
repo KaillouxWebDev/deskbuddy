@@ -1247,3 +1247,11 @@ html[data-theme='verre'] .row { border-radius: 12px; }
 html[data-theme='verre'] .row.is-sel { background: color-mix(in srgb, var(--sec) 14%, transparent); }
 html[data-theme='verre'] .square-btn,
 html[data-theme='verre'] .zoom-btn { background: var(--panel); }
+/* Verre : les fenêtres (popups) et les bandeaux sont opaques, sinon le contenu de dessous les rend illisibles. */
+html[data-theme='verre'] .modal-backdrop { background: rgba(20, 22, 40, 0.38); }
+html[data-theme='verre'] .modal-backdrop > *,
+html[data-theme='verre'] .toast { background: var(--sheet); }
+html[data-theme='verre'] .modal-backdrop > * { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+html[data-theme='verre'] .kb-backdrop { background: var(--wall); }
+html[data-theme='verre'] .kb-key,
+html[data-theme='verre'] .kb-field { border-radius: 12px; background: var(--sheet); }

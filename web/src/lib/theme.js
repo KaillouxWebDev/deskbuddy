@@ -137,8 +137,8 @@ export const THEMES = [
     palette: (mode, s = {}) => ({
       wall: pick(WALLPAPERS, s.verreWallpaper)[mode === 'dark' ? 'dark' : 'light'],
       ...(mode === 'dark'
-        ? { bg: '#0b0d1a', panel: 'rgba(40, 42, 60, 0.46)', soft: 'rgba(255, 255, 255, 0.07)', line: 'rgba(255, 255, 255, 0.13)', dim: 'rgba(235, 235, 245, 0.55)', prim: '#f5f5f7', sec: '#0a84ff', danger: '#ff453a', 'danger-bg': 'rgba(255, 69, 58, 0.16)', 'text-soft': 'rgba(235, 235, 245, 0.78)' }
-        : { bg: '#e9ecf6', panel: 'rgba(255, 255, 255, 0.58)', soft: 'rgba(255, 255, 255, 0.55)', line: 'rgba(255, 255, 255, 0.75)', dim: 'rgba(60, 60, 67, 0.6)', prim: '#1d1d1f', sec: '#007aff', danger: '#ff3b30', 'danger-bg': 'rgba(255, 59, 48, 0.12)', 'text-soft': 'rgba(29, 29, 31, 0.78)' })
+        ? { sheet: '#1c1e2e', bg: '#0b0d1a', panel: 'rgba(40, 42, 60, 0.46)', soft: 'rgba(255, 255, 255, 0.07)', line: 'rgba(255, 255, 255, 0.13)', dim: 'rgba(235, 235, 245, 0.55)', prim: '#f5f5f7', sec: '#0a84ff', danger: '#ff453a', 'danger-bg': 'rgba(255, 69, 58, 0.16)', 'text-soft': 'rgba(235, 235, 245, 0.78)' }
+        : { sheet: '#f8f9fd', bg: '#e9ecf6', panel: 'rgba(255, 255, 255, 0.58)', soft: 'rgba(255, 255, 255, 0.55)', line: 'rgba(255, 255, 255, 0.75)', dim: 'rgba(60, 60, 67, 0.6)', prim: '#1d1d1f', sec: '#007aff', danger: '#ff3b30', 'danger-bg': 'rgba(255, 59, 48, 0.12)', 'text-soft': 'rgba(29, 29, 31, 0.78)' })
     }),
     boot: ['Bonjour.', 'Préparation…', '']
   },
@@ -435,7 +435,7 @@ export function themeVars(settings, mode, themeId = settings.themeId) {
 export function applyTheme(vars, theme) {
   const root = document.documentElement;
   // Variables fixées par un thème précédent (text-soft...) : on les retire avant d'appliquer le nouveau.
-  for (const k of ['text-soft', 'wall']) root.style.removeProperty(`--${k}`);
+  for (const k of ['text-soft', 'wall', 'sheet']) root.style.removeProperty(`--${k}`);
   for (const [k, v] of Object.entries(vars)) root.style.setProperty(`--${k}`, v);
   root.dataset.theme = theme.id;
   if (theme.mono) root.dataset.monoAlerts = '';
